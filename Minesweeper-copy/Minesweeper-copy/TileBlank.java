@@ -81,6 +81,9 @@ public class TileBlank extends Actor
                 if  (Button.tileCompass > 0){
                     activateCompass();
                 }
+                if (Button.diagonal > 0){
+                    revealLines();
+                }
             }
         }
         if (board.getTotalBlanks() == 0){
@@ -88,7 +91,6 @@ public class TileBlank extends Actor
             Greenfoot.setWorld(BetweenRounds);
         }
     }
-
 
     public void revealEmptyCourt()
     {
@@ -100,15 +102,12 @@ public class TileBlank extends Actor
                     continue;
                 }
 
-
                 // Calculate pixel coordinates of the neighbor (each tile is 32x32)
                 int neighborPixelX = getX() + (i * 32);
                 int neighborPixelY = getY() + (j * 32);
 
-
                 // Find the TileBlank actor at that pixel location
                 List<TileBlank> neighbors = getWorld().getObjectsAt(neighborPixelX, neighborPixelY, TileBlank.class);
-
 
                 if (!neighbors.isEmpty()) {
                     TileBlank neighbor = neighbors.get(0);
@@ -187,8 +186,8 @@ public class TileBlank extends Actor
     {
             if (Button.tileCompass > 0)
             {
-                int r = Greenfoot.getRandomNumber(11);
-                if (r == 10)
+                int r = Greenfoot.getRandomNumber(10);
+                if (r == 9)
                 {
                     for (int i = -1; i <= 1; i++) {
                         for (int j = -1; j <= 1; j++) {
@@ -217,11 +216,88 @@ public class TileBlank extends Actor
                 }
             }
     }
-    public void activateLines(){
-        for (int i = -1; i <= 1; i++) {
-            for (int j = -1; j <= 1; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
+    public void revealLines(){
+        if (Button.diagonal > 0){
+            int r = Greenfoot.getRandomNumber(20);
+            int r2 = Greenfoot.getRandomNumber(20);
+            int r3 = Greenfoot.getRandomNumber(20);
+            int r4 = Greenfoot.getRandomNumber(20);
+            if (r == 19){
+                int myX = getX();
+                List<TileBlank> allBlanks = getWorld().getObjects(TileBlank.class);
+                for (TileBlank tile : allBlanks){
+                    if (tile.getX() == myX && tile != this){
+                        int nextX = tile.getX() / 32;
+                        int nextY = tile.getY() / 32;
+                        tile.revealTile(nextX , nextY);
+                    }
+                }
+                List<TileMine> allMines = getWorld().getObjects(TileMine.class);
+                for (TileMine mine : allMines){
+                    if (mine.getX() == myX){
+                        mine.setImage("Tile Diagonal.png");
+                        mine.bombed = true;
+                        mine.flagged = true;
+                    }
+                }
+            }
+            if (r2 == 19){
+                int myY = getY();
+                List<TileBlank> allBlanks = getWorld().getObjects(TileBlank.class);
+                for (TileBlank tile : allBlanks){
+                        if (tile.getY() == myY && tile != this){
+                            int nextX = tile.getX() / 32;
+                            int nextY = tile.getY() / 32;
+                            tile.revealTile(nextX , nextY);
+                        }
+                }
+                List<TileMine> allMines = getWorld().getObjects(TileMine.class);
+                for (TileMine mine : allMines){
+                        if (mine.getY() == myY){
+                            mine.setImage("Tile Diagonal.png");
+                            mine.bombed = true;
+                            mine.flagged = true;
+                        }
+                }
+            }
+            if (r3 == 19){
+                int myX = getX();
+                int myY = getY();
+                List<TileBlank> allBlanks = getWorld().getObjects(TileBlank.class);
+                for (TileBlank tile : allBlanks){
+                    if (tile.getX() - myX == tile.getY() - myY && tile != this){
+                        int nextX = tile.getX() / 32;
+                        int nextY = tile.getY() / 32;
+                        tile.revealTile(nextX, nextY);
+                    }
+                }
+                List<TileMine> allMines = getWorld().getObjects(TileMine.class);
+                for (TileMine mine: allMines){
+                    if(mine.getX() - myX == mine.getY() - myY){
+                        mine.setImage("Tile Diagonal.png");
+                        mine.bombed = true;
+                        mine.flagged = true;
+                    }
+                }
+            }
+            if (r4 == 19){
+                int myX = getX();
+                int myY = getY();
+                List<TileBlank> allBlanks = getWorld().getObjects(TileBlank.class);
+                for (TileBlank tile : allBlanks){
+                    if (tile.getX() - myX == myY - tile.getY() && tile != this){
+                        int nextX = tile.getX() / 32;
+                        int nextY = tile.getY() / 32;
+                        tile.revealTile(nextX, nextY);
+                    }
+                }
+                List<TileMine> allMines = getWorld().getObjects(TileMine.class);
+                for (TileMine mine : allMines){
+                    if (mine.getX() - myX == myY - mine.getY()){
+                        mine.setImage("Tile Diagonal.png");
+                        mine.bombed = true;
+                        mine.flagged = true;
+                    }
                 }
             }
         }

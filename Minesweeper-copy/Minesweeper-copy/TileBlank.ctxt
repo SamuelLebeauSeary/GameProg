@@ -13,5 +13,5 @@ comment4.target=void\ revealTile(int,\ int)
 comment5.params=
 comment5.target=void\ activateCompass()
 comment6.params=
-comment6.target=void\ activateLines()
+comment6.target=void\ revealLines()
 numComments=7
