@@ -302,4 +302,9 @@ public class TileBlank extends Actor
             }
         }
     }
+    public void hideTile(){
+        revealed = false;
+        setImage(image2);
+        flagged = false;
+    }
 }

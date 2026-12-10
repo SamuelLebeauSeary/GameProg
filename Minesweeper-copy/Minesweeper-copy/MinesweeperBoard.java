@@ -1,5 +1,6 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
-
+import java.util.List;
+import java.util.ArrayList;
 /**
  * Write a description of class MyWorld here.
  * 
@@ -12,6 +13,8 @@ public class MinesweeperBoard extends World
     private int totalBlanks = -1;
     private int totalMines = 0;
     private int flags = 0;
+    private int timer = 0;
+    private int randomIndex;
     /**
      * Constructor for objects of class MyWorld.
      * 
@@ -20,6 +23,27 @@ public class MinesweeperBoard extends World
     {    
         super(512, 512, 1); 
         prepare();
+    }
+    public void act(){
+        if (Button.iTile > 0){          
+            timer++;
+            if (timer >= 500){
+              timer = 0;
+              List<TileBlank> allBlanks = getObjects(TileBlank.class);
+              ArrayList<TileBlank> revealedBlanks = new ArrayList<>();
+              for (TileBlank t: allBlanks){
+                    if (t.revealed == true){
+                          revealedBlanks.add(t);
+                      }
+              }
+              if (revealedBlanks.size() > 0){
+                  randomIndex = Greenfoot.getRandomNumber(revealedBlanks.size());
+                  TileBlank chosenTile = revealedBlanks.get(randomIndex);
+                  chosenTile.hideTile();
+                  totalBlanks++;
+              }
+            }
+        }
     }
     /**
      * Prepare the world for the start of the program.
