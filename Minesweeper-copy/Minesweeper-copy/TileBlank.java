@@ -22,6 +22,9 @@ public class TileBlank extends Actor
     private GreenfootImage image12;
     private GreenfootImage image13;
     private GreenfootImage image14;
+    private GreenfootImage image15;
+    boolean nukeArmed = false;
+    boolean armoredBoss = false;
     boolean flagged = false;
     boolean bombed = false;
     boolean revealed = false;
@@ -44,6 +47,7 @@ public class TileBlank extends Actor
         image12 = new GreenfootImage("Tile 0.png");
         image13 = new GreenfootImage("Tile Compass.png");
         image14 = new GreenfootImage("Tile Diagonal.png");
+        image15 = new GreenfootImage("Tile nuke.png");
     }
     /**
      * Act - do whatever the TileBlank wants to do. This method is called whenever
@@ -58,26 +62,24 @@ public class TileBlank extends Actor
         mineBoard = board.minesweeperBoard;
         int xCoord = this.getX() / 32;
         int yCoord = this.getY() / 32;
-        if (Greenfoot.mouseClicked(this))
-        {
-            if ((Greenfoot.isKeyDown("z")) && (bombed == false))
-            {
-                if ((flagged == false && revealed == false))
-                {
+        if (Greenfoot.mouseClicked(this)){
+            if ((Greenfoot.isKeyDown("z")) && (bombed == false)){
+                if ((flagged == false && revealed == false)){
                     setImage (image3);
                     flagged = true;
                     board.addFlag();
-                }
-                else if ((flagged == true))
-                {
+                }else if ((flagged == true)){
                     setImage (image2);
                     flagged = false;
                     board.removeFlag();
                 }
-            }
-            else if (revealed == false && flagged == false && bombed == false) 
-            {
+            }else if (armoredBoss && !bombed){
+                board.onArmoredBossCoreClicked();
+            }else if (revealed == false && flagged == false && bombed == false) {
                 revealTile(xCoord, yCoord);
+                if (Button.nukeTile > 0 && !board.isNukeActive() && !nukeArmed) {
+                    trySpawnNukeCurse();
+                }
                 if  (Button.tileCompass > 0){
                     activateCompass();
                 }
@@ -86,7 +88,7 @@ public class TileBlank extends Actor
                 }
             }
         }
-        if (board.getTotalBlanks() == 0){
+        if (board.getTotalBlanks() == 0 && !board.isArmoredBossActive()){
             World BetweenRounds = new BetweenRounds();
             Greenfoot.setWorld(BetweenRounds);
         }
@@ -152,6 +154,10 @@ public class TileBlank extends Actor
         
         revealed = true; // make sure a revealed tile was revealed
         board.updateBlanks();
+        if (board != null) {
+            board.onTileUncoveredForNuke();
+            board.onTileRevealedForArmoredBoss(xCoord, yCoord);
+        }
         if (mineCount > 0) {
             if (mineCount == 1){
                 setImage(image4);
@@ -304,7 +310,24 @@ public class TileBlank extends Actor
     }
     public void hideTile(){
         revealed = false;
+        armoredBoss = false;
+        nukeArmed = false;
         setImage(image2);
         flagged = false;
+    }
+    private void trySpawnNukeCurse()
+    {
+        if (Greenfoot.getRandomNumber(100) < 8) {
+            nukeArmed = true;
+            setImage(image15);
+            board.startNukeTimer(this, 8, 1200);
+        }
+    }
+    public void detonateNuke()
+    {
+        bombed = true;
+        setImage(image1);
+        Button.resetRunState(); 
+        Greenfoot.setWorld(new GameOverWorld());
     }
 }

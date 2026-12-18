@@ -62,6 +62,7 @@ public class TileMine extends Actor
                             setImage (image1);
                             bombed = true;
                             World gameOverWorld = new GameOverWorld();
+                            Button.resetRunState();
                             Greenfoot.setWorld(gameOverWorld);
                     }
                 }

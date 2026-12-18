@@ -55,24 +55,35 @@ public class Button extends Actor
                 if (Greenfoot.mouseClicked(this)){
                     Curses.choice = 1;
                     nineTile++;
-                    Greenfoot.setWorld(new MinesweeperBoard());
+                    Greenfoot.setWorld(new MinesweeperBoard(true));
                 }
             }else if (index == 1){
                 setImage(pick5);
                 if (Greenfoot.mouseClicked(this)){
                     Curses.choice = 2;
                     nukeTile++;
-                    Greenfoot.setWorld(new MinesweeperBoard());
+                    Greenfoot.setWorld(new MinesweeperBoard(true));
                 }
             }else if (index == 2){
                 setImage(pick6);
                 if (Greenfoot.mouseClicked(this)){
                     Curses.choice = 3;
                     iTile++;
-                    Greenfoot.setWorld(new MinesweeperBoard());
+                    Greenfoot.setWorld(new MinesweeperBoard(true));
                 }
             }
         }
+    }
+    public static void resetRunState()
+    {
+        minusOne = 0;
+        tileCompass = 0;
+        diagonal = 0;
+        nineTile = 0;
+        nukeTile = 0;
+        iTile = 0;
+        BetweenRounds.choice = 0;
+        Curses.choice = 0;
     }
 }
 

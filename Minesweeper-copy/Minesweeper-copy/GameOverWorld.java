@@ -16,6 +16,7 @@ public class GameOverWorld extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(512, 512, 1); 
+        Button.resetRunState();
         showTextWithBigRedFont("You Lost", 154, 256);
     }
     public void showTextWithBigRedFont(String message, int x, int y)
@@ -32,6 +33,7 @@ public class GameOverWorld extends World
         Button.minusOne = 0;
         if (Greenfoot.isKeyDown("space"))
         {
+            Button.resetRunState();
             Greenfoot.setWorld(new MinesweeperBoard());
         }
     }
